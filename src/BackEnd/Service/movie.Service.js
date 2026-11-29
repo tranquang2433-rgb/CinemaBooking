@@ -5,7 +5,7 @@ import {
   createMovie,
   updateMovie,
   deleteMovie,
-} from "../Repository/movie.Repository.js";
+} from "../Repository/adminMovie.Repository.js";
 
 import { validateId } from "../validator/account.Validate.js";
 import { validateMovieData } from "../validator/movie.Validate.js";
@@ -54,7 +54,11 @@ export const addMovie = async (movieData) => {
   if (!movieValidate.valid) {
     throw new AppErrors(movieValidate.errors.join(","), 400);
   }
+  const movie = await findMovieByTitle(movieData.title);
 
+  if (movie) {
+    throw new AppErrors("Phim đã tồn tại!", 400);
+  }
   const movieId = await createMovie(movieData);
 
   return movieId;
@@ -80,6 +84,11 @@ export const editMovie = async (id, movieData) => {
     throw new AppErrors(movieValidated.errors.join(","), 400);
   }
 
+  const oldMovie = await findMovieByTitle(movieData.title);
+
+  if (oldMovie) {
+    throw new AppErrors("Phim đã tồn tại!", 400);
+  }
   await updateMovie(id, movieData);
 
   return true;
