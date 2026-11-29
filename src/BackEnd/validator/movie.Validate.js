@@ -16,6 +16,7 @@ export const validateMovieData = (movieData) => {
     description,
     duration,
     release_date,
+    end_date,
     age_rating,
     language,
     format,
@@ -72,10 +73,14 @@ export const validateMovieData = (movieData) => {
   }
 
   // Kiểm tra trạng thái phim
-  if (!["NOW_SHOWING", "COMING_SOON", "ENDED"].includes(movieData.status)) {
+  if (!["SHOWING", "COMING_SOON", "ENDED"].includes(movieData.status)) {
     result.valid = false;
     result.errors.push("Trang thai phim khong hop le");
   }
 
+  if (movieData.end_date < movieData.release_date) {
+    result.valid = false;
+    result.errors.push("Ngay ket thuc phai lon ngay bat dau");
+  }
   return result;
 };

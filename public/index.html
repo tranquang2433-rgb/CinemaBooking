@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b10" />
+    <title>CiNeMini — Rạp chiếu phim</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/user-profile.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="CiNeMini - Trang chủ"
+        ><span class="brand-mark">▶</span> CiNeMini</a
+      >
+      <label class="search"
+        ><span>⌕</span
+        ><input
+          id="search"
+          type="search"
+          placeholder="Tìm kiếm phim, thể loại..."
+          aria-label="Tìm kiếm phim"
+      /></label>
+      <div class="auth-actions">
+        <button class="button button-quiet" data-open="login">Đăng nhập</button
+        ><button class="button button-primary" data-open="register">
+          Đăng ký</button
+        ><button
+          class="button button-quiet users-button"
+          id="users-button"
+          hidden
+        >
+          Tài khoản</button
+        ><button
+          class="button button-primary"
+          id="movie-management-button"
+          hidden
+        >
+          Quản lý phim
+        </button>
+      </div>
+      <nav aria-label="Điều hướng chính">
+        <a class="active" href="#home">Trang chủ</a
+        ><a href="#movies">Thể loại phim</a><a href="#movies">Bảng giá</a
+        ><a href="#movies">Ưu đãi</a><a href="#movies">Loại phòng</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">🎟 RẠP CHIẾU PHIM MINI</span>
+          <h1>Trải nghiệm điện ảnh<br /><em>đỉnh cao</em></h1>
+          <p>
+            Đặt vé trực tuyến nhanh chóng. Chọn ghế, chọn suất chiếu —<br
+              class="desktop-only"
+            />
+            mọi lúc mọi nơi.
+          </p>
+          <a class="button button-primary hero-button" href="#movies"
+            >Xem lịch chiếu</a
+          >
+        </div>
+        <div class="feature-posters" aria-label="Phim nổi bật">
+          <div class="feature dune"><b>DUNE</b><small>NOW SHOWING</small></div>
+          <div class="feature hero-poster">
+            <b>HERO</b><small>NOW SHOWING</small>
+          </div>
+          <div class="feature inside">
+            <b>INSIDE</b><small>NOW SHOWING</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="movies">
+        <div class="section-heading">
+          <h2>Phim đang được đề cử</h2>
+          <a href="#movies">Xem tất cả <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+        <p class="catalog-note" id="catalog-note">Đang tải danh sách phim...</p>
+      </section>
+      <section class="management" id="movie-management" hidden>
+        <div class="management-top">
+          <div>
+            <span class="eyebrow">KHU VỰC QUẢN TRỊ</span>
+            <h2>Quản lý phim</h2>
+            <p>Theo dõi và cập nhật danh mục phim của rạp.</p>
+          </div>
+          <button class="button button-primary" id="add-movie-button">
+            ＋ Thêm phim
+          </button>
+        </div>
+        <div class="management-stats" aria-label="Thống kê phim">
+          <article>
+            <span>Tổng số phim</span><strong id="movie-stat-total">0</strong>
+          </article>
+          <article>
+            <span>Đang chiếu</span><strong id="movie-stat-showing">0</strong>
+          </article>
+          <article>
+            <span>Sắp chiếu</span><strong id="movie-stat-upcoming">0</strong>
+          </article>
+        </div>
+        <div class="management-toolbar">
+          <div>
+            <h3>Danh sách phim</h3>
+            <span id="management-count">0 phim</span>
+          </div>
+          <label class="management-search"
+            ><span aria-hidden="true">⌕</span
+            ><input
+              id="management-search"
+              type="search"
+              placeholder="Tìm theo tên phim..."
+          /></label>
+        </div>
+        <p class="management-message" id="management-message" role="status"></p>
+        <div class="management-table-wrap">
+          <table class="management-table">
+            <thead>
+              <tr>
+                <th>Tên phim</th>
+                <th>Thời lượng</th>
+                <th>Khởi chiếu</th>
+                <th>Kết thúc</th>
+                <th>Định dạng</th>
+                <th>Phân loại</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="management-movie-list"></tbody>
+          </table>
+        </div>
+        <div class="management-empty" id="management-empty" hidden>
+          <span>🎬</span><strong>Chưa có phim phù hợp</strong>
+          <p>Thêm phim mới hoặc thử từ khóa tìm kiếm khác.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#home"
+        ><span class="brand-mark">▶</span> CiNeMini</a
+      ><span>Rạp chiếu phim mini cao cấp · Trải nghiệm điện ảnh đỉnh cao</span
+      ><span>Liên hệ | Điều khoản | Hỗ trợ</span>
+    </footer>
+
+    <dialog id="auth-dialog" aria-labelledby="dialog-title">
+      <form id="auth-form">
+        <button type="button" class="dialog-close" aria-label="Đóng">×</button
+        ><span class="eyebrow">CINEMINI</span>
+        <h2 id="dialog-title">Đăng nhập</h2>
+        <div id="register-fields" hidden>
+          <label
+            >Họ và tên<input
+              name="fullname"
+              autocomplete="name"
+              minlength="2"
+              maxlength="100" /></label
+          ><label
+            >Số điện thoại<input
+              name="phone"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              pattern="0[0-9]{9}"
+          /></label>
+        </div>
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required /></label
+        ><label
+          >Mật khẩu<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            maxlength="72"
+            required
+        /></label>
+        <p class="form-message" role="status"></p>
+        <button class="button button-primary submit-button" type="submit">
+          Đăng nhập
+        </button>
+        <p class="switch-mode">
+          Chưa có tài khoản?
+          <button type="button" data-switch="register">Đăng ký</button>
+        </p>
+      </form>
+    </dialog>
+    <dialog id="users-dialog" aria-labelledby="users-title">
+      <div class="profile-content">
+        <button type="button" class="dialog-close" aria-label="Đóng">×</button
+        ><span class="eyebrow">TÀI KHOẢN</span>
+        <h2 id="users-title">Thông tin người dùng</h2>
+        <p class="profile-message" role="status"></p>
+        <dl>
+          <div>
+            <dt>Họ và tên</dt>
+            <dd id="profile-name">—</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="profile-email">—</dd>
+          </div>
+          <div>
+            <dt>Số điện thoại</dt>
+            <dd id="profile-phone">—</dd>
+          </div>
+          <div>
+            <dt>Vai trò</dt>
+            <dd id="profile-role">—</dd>
+          </div>
+        </dl>
+        <button type="button" class="button button-primary" id="logout-button">
+          Đăng xuất
+        </button>
+      </div>
+    </dialog>
+    <dialog id="movie-editor" aria-labelledby="movie-editor-title">
+      <form id="movie-form">
+        <button type="button" class="dialog-close" aria-label="Đóng">×</button
+        ><span class="eyebrow">DANH MỤC PHIM</span>
+        <h2 id="movie-editor-title">Thêm phim</h2>
+        <p class="editor-intro">
+          Điền thông tin phim để cập nhật danh mục chiếu.
+        </p>
+        <input type="hidden" name="movie_id" />
+        <div class="movie-form-grid">
+          <label class="movie-form-wide"
+            >Tên phim *<input
+              name="title"
+              maxlength="200"
+              placeholder="Nhập tên phim"
+              required /></label
+          ><label
+            >Thời lượng (phút) *<input
+              name="duration"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Ví dụ: 120"
+              required /></label
+          ><label
+            >Ngày khởi chiếu<input name="release_date" type="date" /></label
+          ><label>Ngày kết thúc<input name="end_date" type="date" /></label
+          ><label
+            >Giới hạn tuổi<input
+              name="age_rating"
+              maxlength="20"
+              placeholder="Ví dụ: T13" /></label
+          ><label
+            >Ngôn ngữ<input
+              name="language"
+              maxlength="50"
+              placeholder="Ví dụ: Tiếng Việt" /></label
+          ><label
+            >Định dạng<select name="format">
+              <option value="">Chọn định dạng</option>
+              <option>2D</option>
+              <option>3D</option>
+            </select></label
+          ><label
+            >Trạng thái<select name="status" required>
+              <option value="SHOWING">Đang chiếu</option>
+              <option value="COMING_SOON">Sắp chiếu</option>
+              <option value="ENDED">Đã kết thúc</option>
+            </select></label
+          ><label class="movie-form-wide"
+            >Mô tả<textarea
+              name="description"
+              rows="4"
+              placeholder="Giới thiệu nội dung phim..."
+            ></textarea>
+          </label>
+        </div>
+        <p class="form-message" role="status"></p>
+        <div class="editor-actions">
+          <button class="button button-quiet" type="button" id="cancel-movie">
+            Hủy</button
+          ><button class="button button-primary submit-button" type="submit">
+            Lưu phim
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
