@@ -6,6 +6,7 @@ import {
   updateRoom,
   deleteRoom,
 } from "../Repository/room.Repository.js";
+import { validateId } from "../validator/account.Validate.js";
 
 import { AppErrors } from "../validator/AppErrors.js";
 
@@ -13,7 +14,17 @@ import { AppErrors } from "../validator/AppErrors.js";
 export const getAllRooms = async () => {
   return await findAllRooms();
 };
-
+export const getRoomById = async (id) => {
+  const idValidated = validateId(id);
+  if (!idValidated.valid) {
+    throw new AppErrors(idValidated.errors.join(","), 400);
+  }
+  const room = findRoomById(id);
+  if (!room) {
+    throw new AppErrors("KHong tim thay phong", 404);
+  }
+  return room;
+};
 // 2. Thêm phòng
 export const addRoom = async (roomData) => {
   if (!roomData.room_name || !roomData.room_name.trim()) {
@@ -69,14 +80,13 @@ export const editRoom = async (id, roomData) => {
   return true;
 };
 
-// 4. Xóa phòng
+// 4. Xóa phòng -> chinh sua lai xoa phong sau khi hoanf thanh showtime.
 export const removeRoom = async (id) => {
   const room = await findRoomById(id);
 
   if (!room) {
     throw new AppErrors("Phòng chiếu không tồn tại", 404);
   }
-
   await deleteRoom(id);
 
   return true;

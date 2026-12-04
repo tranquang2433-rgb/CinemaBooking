@@ -14,10 +14,10 @@ import { authorization } from "../Middleware/authorize.middleware.js";
 const router = express.Router();
 
 // Lấy danh sách tất cả phim
-router.get("/", authenticate, authorization(1), getAllMoviesController);
+router.get("/", authenticate, getAllMoviesController);
 
 // Tìm phim theo tên
-router.get("/search", authenticate, authorization(1), searchMoviesController);
+router.get("/search", authenticate, searchMoviesController);
 
 // Lấy thông tin phim theo ID
 router.get("/:id", authenticate, authorization(1), getMovieByIdController);

@@ -3,6 +3,7 @@ import {
   addRoom,
   editRoom,
   removeRoom,
+  getRoomById,
 } from "../Service/room.Service.js";
 
 // Lấy danh sách phòng
@@ -18,7 +19,18 @@ export const getAllRoomsController = async (req, res, next) => {
     next(error);
   }
 };
-
+export const getRoomByIdController = async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    const room = await getRoomById(id);
+    return res.status(200).json({
+      success: true,
+      data: room,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 // Thêm phòng
 export const addRoomController = async (req, res, next) => {
   try {

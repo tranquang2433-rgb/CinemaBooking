@@ -5,6 +5,7 @@ import {
   addRoomController,
   editRoomController,
   deleteRoomController,
+  getRoomByIdController,
 } from "../Controller/room.Controller.js";
 
 import { authenticate } from "../Middleware/authenticate.middleware.js";
@@ -18,7 +19,7 @@ router.use(authorization(1));
 
 // Lấy danh sách phòng
 router.get("/", getAllRoomsController);
-
+router.get("/:id", getRoomByIdController);
 // Thêm phòng
 router.post("/", addRoomController);
 
