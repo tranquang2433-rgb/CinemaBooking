@@ -4,6 +4,7 @@ import accountRoutes from "./BackEnd/Routes/account.Routes.js";
 import userRoutes from "./BackEnd/Routes/user.Routes.js";
 import movieRoutes from "./BackEnd/Routes/movie.Routes.js";
 import roomRoutes from "./BackEnd/Routes/room.Routes.js";
+import seatRoutes from "./BackEnd/Routes/seat.Routes.js";
 import { errorMiddleware } from "./BackEnd/Middleware/error.middleware.js";
 const app = express();
 
@@ -21,5 +22,6 @@ app.use("/api/admin/accounts", accountRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin/movies", movieRoutes);
 app.use("/api/admin/rooms", roomRoutes);
+app.use("/api/admin/seats", seatRoutes);
 app.use(errorMiddleware);
 export default app;
