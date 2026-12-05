@@ -8,6 +8,8 @@ import {
 } from "../Repository/room.Repository.js";
 
 import { AppErrors } from "../validator/AppErrors.js";
+import { validateId } from "../validator/account.Validate.js";
+import { validateRoomData } from "../validator/room.Validate.js";
 
 // 1. Lấy danh sách phòng
 export const getAllRooms = async () => {
@@ -16,54 +18,85 @@ export const getAllRooms = async () => {
 
 // 2. Thêm phòng
 export const addRoom = async (roomData) => {
-  if (!roomData.room_name || !roomData.room_name.trim()) {
-    throw new AppErrors("Vui lòng nhập tên phòng", 400);
+  // Kiểm tra dữ liệu đầu vào
+  const validation = validateRoomData(roomData);
+
+  if (!validation.valid) {
+    throw new AppErrors(validation.errors.join(", "), 400);
   }
 
-  const existingRoom = await findRoomByName(roomData.room_name.trim());
+  const { room_name, description, status } = roomData;
+
+  // Chuẩn hóa tên phòng
+  const roomName = room_name.trim();
+
+  // Kiểm tra tên phòng đã tồn tại
+  const existingRoom = await findRoomByName(roomName);
 
   if (existingRoom) {
     throw new AppErrors("Tên phòng đã tồn tại", 409);
   }
 
-  const status = roomData.status || "ACTIVE";
+  // Trạng thái mặc định
+  const roomStatus = status || "ACTIVE";
 
-  if (!["ACTIVE", "INACTIVE"].includes(status)) {
-    throw new AppErrors("Trạng thái phòng không hợp lệ", 400);
-  }
-
+  // Truyền object xuống Repository
   return await createRoom({
-    ...roomData,
-    room_name: roomData.room_name.trim(),
-    status,
+    room_name: roomName,
+    description: description?.trim() || null,
+    status: roomStatus,
   });
 };
 
 // 3. Sửa phòng
 export const editRoom = async (id, roomData) => {
-  const room = await findRoomById(id);
+  // Kiểm tra ID
+  const idResult = validateId(id);
+
+  if (!idResult.valid) {
+    throw new AppErrors(idResult.errors.join(", "), 400);
+  }
+
+  const validId = Number(id);
+
+  // Kiểm tra phòng có tồn tại không
+  const room = await findRoomById(validId);
 
   if (!room) {
     throw new AppErrors("Phòng chiếu không tồn tại", 404);
   }
 
-  if (!roomData.room_name || !roomData.room_name.trim()) {
-    throw new AppErrors("Vui lòng nhập tên phòng", 400);
+  // Kiểm tra dữ liệu phòng
+  const validation = validateRoomData(roomData);
+
+  if (!validation.valid) {
+    throw new AppErrors(validation.errors.join(", "), 400);
   }
 
-  const existingRoom = await findRoomByName(roomData.room_name.trim());
+  const { room_name, description, status } = roomData;
 
-  if (existingRoom && existingRoom.room_id !== Number(id)) {
+  const roomName = room_name.trim();
+
+  // Kiểm tra tên phòng có bị trùng không
+  const existingRoom = await findRoomByName(roomName);
+
+  if (existingRoom && Number(existingRoom.room_id) !== validId) {
     throw new AppErrors("Tên phòng đã tồn tại", 409);
   }
 
-  if (!["ACTIVE", "INACTIVE"].includes(roomData.status)) {
-    throw new AppErrors("Trạng thái phòng không hợp lệ", 400);
-  }
+  // Chuẩn hóa mô tả
+  const roomDescription =
+    description === undefined ? room.description : description.trim() || null;
 
-  await updateRoom(id, {
-    ...roomData,
-    room_name: roomData.room_name.trim(),
+  // Giữ trạng thái cũ nếu không gửi status
+  const roomStatus =
+    status === undefined || status === null ? room.status : status;
+
+  // Cập nhật phòng
+  await updateRoom(validId, {
+    room_name: roomName,
+    description: roomDescription,
+    status: roomStatus,
   });
 
   return true;
@@ -71,13 +104,23 @@ export const editRoom = async (id, roomData) => {
 
 // 4. Xóa phòng
 export const removeRoom = async (id) => {
-  const room = await findRoomById(id);
+  // Kiểm tra ID
+  const idResult = validateId(id);
+
+  if (!idResult.valid) {
+    throw new AppErrors(idResult.errors.join(", "), 400);
+  }
+
+  const validId = Number(id);
+
+  // Kiểm tra phòng có tồn tại không
+  const room = await findRoomById(validId);
 
   if (!room) {
     throw new AppErrors("Phòng chiếu không tồn tại", 404);
   }
 
-  await deleteRoom(id);
+  await deleteRoom(validId);
 
   return true;
 };

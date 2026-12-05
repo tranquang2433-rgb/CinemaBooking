@@ -12,7 +12,7 @@ import { authorization } from "../Middleware/authorize.middleware.js";
 
 const router = express.Router();
 
-// Tất cả API quản lý phòng chiếu yêu cầu đăng nhập Admin
+// // Tất cả API quản lý phòng chiếu yêu cầu đăng nhập Admin
 router.use(authenticate);
 router.use(authorization(1));
 

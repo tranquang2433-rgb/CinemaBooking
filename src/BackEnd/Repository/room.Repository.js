@@ -36,22 +36,18 @@ export const findRoomByName = async (roomName) => {
 };
 
 // 4. Thêm phòng chiếu
-export const createRoom = async (roomData) => {
-  const { room_name, description, status } = roomData;
-
+export const createRoom = async ({ room_name, description, status }) => {
   const [result] = await pool.query(
     `INSERT INTO rooms (room_name, description, status)
      VALUES (?, ?, ?)`,
-    [room_name, description, status || "ACTIVE"],
+    [room_name, description, status],
   );
 
   return result.insertId;
 };
 
 // 5. Cập nhật phòng chiếu
-export const updateRoom = async (id, roomData) => {
-  const { room_name, description, status } = roomData;
-
+export const updateRoom = async (id, { room_name, description, status }) => {
   const [result] = await pool.query(
     `UPDATE rooms
      SET room_name = ?,
