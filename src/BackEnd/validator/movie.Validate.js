@@ -1,5 +1,28 @@
 import { validationResult } from "./validateResult.js";
 
+// Kiểm tra ngày có đúng định dạng YYYY-MM-DD và tồn tại hay không
+const isValidDate = (date) => {
+  if (typeof date !== "string") {
+    return false;
+  }
+
+  const regex = /^\d{4}-\d{2}-\d{2}$/;
+
+  if (!regex.test(date)) {
+    return false;
+  }
+
+  const [year, month, day] = date.split("-").map(Number);
+
+  const parsedDate = new Date(Date.UTC(year, month - 1, day));
+
+  return (
+    parsedDate.getUTCFullYear() === year &&
+    parsedDate.getUTCMonth() === month - 1 &&
+    parsedDate.getUTCDate() === day
+  );
+};
+
 // Kiểm tra dữ liệu phim
 export const validateMovieData = (movieData) => {
   const result = validationResult();
@@ -11,24 +34,13 @@ export const validateMovieData = (movieData) => {
     return result;
   }
 
-  const {
-    title,
-    description,
-    duration,
-    release_date,
-    age_rating,
-    language,
-    format,
-    status,
-  } = movieData;
-
   // Kiểm tra tên phim
   if (typeof movieData.title !== "string" || movieData.title.trim() === "") {
     result.valid = false;
     result.errors.push("Ten phim khong duoc de trong");
-  } else if (movieData.title.trim().length > 200) {
+  } else if (movieData.title.trim().length > 255) {
     result.valid = false;
-    result.errors.push("Ten phim toi da 200 ky tu");
+    result.errors.push("Ten phim toi da 255 ky tu");
   }
 
   // Kiểm tra thời lượng
@@ -75,6 +87,38 @@ export const validateMovieData = (movieData) => {
   if (!["NOW_SHOWING", "COMING_SOON", "ENDED"].includes(movieData.status)) {
     result.valid = false;
     result.errors.push("Trang thai phim khong hop le");
+  }
+
+  // Kiểm tra ngày bắt đầu chiếu
+  if (movieData.release_date != null && !isValidDate(movieData.release_date)) {
+    result.valid = false;
+    result.errors.push("Ngay bat dau chieu phim khong hop le");
+  }
+
+  // Kiểm tra ngày kết thúc chiếu
+  if (movieData.end_date != null && !isValidDate(movieData.end_date)) {
+    result.valid = false;
+    result.errors.push("Ngay ket thuc chieu phim khong hop le");
+  }
+
+  // Ngày kết thúc phải sau hoặc bằng ngày bắt đầu
+  if (
+    isValidDate(movieData.release_date) &&
+    isValidDate(movieData.end_date) &&
+    movieData.end_date < movieData.release_date
+  ) {
+    result.valid = false;
+    result.errors.push("Ngay ket thuc phai sau ngay bat dau");
+  }
+  // Kiểm tra thể loại phim
+  if (
+    movieData.genre != null &&
+    (typeof movieData.genre !== "string" ||
+      movieData.genre.trim() === "" ||
+      movieData.genre.length > 100)
+  ) {
+    result.valid = false;
+    result.errors.push("The loai phim khong hop le");
   }
 
   return result;

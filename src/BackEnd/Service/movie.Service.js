@@ -39,7 +39,7 @@ export const searchMovies = async (title) => {
   if (typeof title !== "string" || title.trim() === "") {
     throw new AppErrors("Can nhap ten phim", 400);
   }
-  if (title.length > 255) {
+  if (title.trim().length > 255) {
     throw new AppErrors("Ten phim phai duoi 255 ky tu", 400);
   }
   const movies = await findMovieByTitle(title.trim());
