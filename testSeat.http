@@ -1,0 +1,35 @@
+
+@baseUrl = http://localhost:3000
+
+### 1. Lấy danh sách ghế theo phòng
+GET {{baseUrl}}/api/admin/seats/room/3
+
+### 2. Tìm ghế theo ID
+GET {{baseUrl}}/api/admin/seats/2
+
+### 3. Tìm ghế theo vị trí
+GET {{baseUrl}}/api/admin/seats/search/position?roomId=3&seatRow=A&seatNumber=3
+
+### 4. Thêm ghế
+POST {{baseUrl}}/api/admin/seats
+Content-Type: application/json
+
+{
+    "room_id": 3,
+    "seat_row": "B",
+    "seat_number": 2,
+    "seat_type": "STANDARD"
+}
+
+### 5. Cập nhật ghế
+PUT {{baseUrl}}/api/admin/seats/4
+Content-Type: application/json
+
+{
+    "seat_row": "A",
+    "seat_number": 1,
+    "seat_type": "VIP"
+}
+
+### 6. Xóa ghế
+DELETE {{baseUrl}}/api/admin/seats/3

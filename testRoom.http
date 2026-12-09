@@ -1,0 +1,86 @@
+
+@URL = http://localhost:3000
+
+### 1. Lấy danh sách phòng chiếu
+GET {{URL}}/api/admin/rooms
+
+### 2. Thêm phòng hợp lệ
+POST {{URL}}/api/admin/rooms
+Content-Type: application/json
+
+{
+  "room_name": "Phong Test 01",
+  "description": "Phong kiem tra validation",
+  "status": "ACTIVE"
+}
+
+### 3. Thêm phòng không có tên
+POST {{URL}}/api/admin/rooms
+Content-Type: application/json
+
+{
+  "description": "Phong khong co ten",
+  "status": "ACTIVE"
+}
+
+### 4. Thêm phòng tên vượt quá 100 ký tự
+POST {{URL}}/api/admin/rooms
+Content-Type: application/json
+
+{
+  "room_name": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "description": "Test ten qua dai",
+  "status": "ACTIVE"
+}
+
+### 5. Thêm phòng có trạng thái không hợp lệ
+POST {{URL}}/api/admin/rooms
+Content-Type: application/json
+
+{
+  "room_name": "Phong Test Status",
+  "description": "Test status",
+  "status": "ABC"
+}
+
+### 6. Thêm phòng bị trùng tên
+POST {{URL}}/api/admin/rooms
+Content-Type: application/json
+
+{
+  "room_name": "Phong Test 01",
+  "description": "Test trung ten",
+  "status": "ACTIVE"
+}
+
+### 7. Thêm phòng không nhập status
+POST {{URL}}/api/admin/rooms
+Content-Type: application/json
+
+{
+  "room_name": "Phong Mac Dinh",
+  "description": "Kiem tra trang thai mac dinh"
+}
+
+### 8. Sửa phòng hợp lệ (thay ID 2 bằng ID có thật)
+PUT {{URL}}/api/admin/rooms/6
+Content-Type: application/json
+
+{
+  "room_name": "Phong 9 Da Sua",
+  "description": "Mo ta moi",
+  "status": "INACTIVE"
+}
+
+### 9. Sửa phòng với ID không hợp lệ
+PUT {{URL}}/api/admin/rooms/abc
+Content-Type: application/json
+
+{
+  "room_name": "Phong Test",
+  "description": "Test ID",
+  "status": "ACTIVE"
+}
+
+### 10. Xóa phòng không tồn tại
+DELETE {{URL}}/api/admin/rooms/99999
