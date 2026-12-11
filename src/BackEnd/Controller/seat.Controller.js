@@ -3,6 +3,7 @@ import {
   getSeatById,
   getSeatByPosition,
   addSeat,
+  addMultiSeats,
   editSeat,
   removeSeat,
 } from "../Service/seat.Service.js";
@@ -68,7 +69,18 @@ export const addSeatController = async (req, res, next) => {
     next(error);
   }
 };
-
+//
+export const addMultiSeatsController = async (req, res, next) => {
+  try {
+    const result = await addMultiSeats(req.body);
+    return res.status(201).json({
+      message: `Thêm ${result.inserted} ghế thành công`,
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 // 5. Cập nhật ghế
 export const editSeatController = async (req, res, next) => {
   try {

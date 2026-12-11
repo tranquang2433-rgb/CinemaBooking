@@ -84,7 +84,7 @@ export const validateMovieData = (movieData) => {
   }
 
   // Kiểm tra trạng thái phim
-  if (!["NOW_SHOWING", "COMING_SOON", "ENDED"].includes(movieData.status)) {
+  if (!["SHOWING", "COMING_SOON", "ENDED"].includes(movieData.status)) {
     result.valid = false;
     result.errors.push("Trang thai phim khong hop le");
   }

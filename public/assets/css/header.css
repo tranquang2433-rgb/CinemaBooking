@@ -1,0 +1,140 @@
+.site-header {
+  position: relative;
+  z-index: 5;
+  background: rgba(12, 11, 15, .98);
+  border-top: 1px solid #29252d;
+}
+
+.header-main {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.search-box {
+  height: 43px;
+  max-width: 580px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid #34313b;
+  border-radius: 24px;
+  background: #17151c;
+  color: #898391;
+}
+
+.search-box span {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #77717f;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.account-label {
+  color: #e7e1e8;
+  font-size: 13px;
+}
+
+.main-nav {
+  border-top: 1px solid #28252d;
+  border-bottom: 1px solid #302c35;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 49px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 49px;
+  padding: 0 17px;
+  color: #928d98;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #df244b;
+  border-bottom-color: #c81036;
+}
+
+@media (max-width: 760px) {
+  .header-main {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .search-box {
+    order: 3;
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .header-actions {
+    margin-left: 0;
+  }
+
+  .header-actions .button {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .nav-inner {
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
