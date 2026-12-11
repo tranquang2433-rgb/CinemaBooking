@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a0e" />
+    <title>CinemaBooking - Trải nghiệm điện ảnh</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/auth.css" />
+    <link rel="stylesheet" href="assets/css/footer.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main container">
+        <a class="brand" href="index.html" aria-label="CinéMini - Trang chủ">
+          <img src="assets/images/logo.png" alt="" class="brand-logo" />
+          <span>CinemaBooking</span>
+        </a>
+
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            placeholder="Tìm kiếm thể loại / tên phim..."
+            aria-label="Tìm kiếm phim"
+          />
+        </label>
+
+        <div class="header-actions">
+          <a
+            class="button button-outline"
+            id="manageAccountsLink"
+            href="accounts.html"
+            hidden
+            >Quản lý tài khoản</a
+          >
+          <a
+            class="button button-outline"
+            id="manageMoviesLink"
+            href="movies.html"
+            hidden
+            >Quản lý phim</a
+          >
+          <a
+            class="button button-outline"
+            id="manageRoomsLink"
+            href="rooms.html"
+            hidden
+            >Quản lý phòng</a
+          >
+          <button
+            class="button button-outline"
+            type="button"
+            data-open-auth="login"
+          >
+            Đăng nhập
+          </button>
+          <button
+            class="button button-primary"
+            type="button"
+            data-open-auth="register"
+          >
+            Đăng ký
+          </button>
+          <span class="account-label" id="accountLabel" hidden></span>
+          <button
+            class="button button-outline"
+            id="logoutButton"
+            type="button"
+            hidden
+          >
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <div class="container nav-inner">
+          <a class="nav-link active" href="index.html"
+            >⌂ <span>Trang chủ</span></a
+          >
+          <a class="nav-link" href="#dang-chieu"
+            >▶ <span>Phim đang chiếu</span></a
+          >
+          <a class="nav-link" href="#sap-chieu"
+            >◷ <span>Phim sắp chiếu</span></a
+          >
+          <a class="nav-link" href="#the-loai">◇ <span>Thể loại phim</span></a>
+          <a class="nav-link" href="#bang-gia">＄ <span>Bảng giá</span></a>
+          <a class="nav-link" href="#uu-dai">♧ <span>Ưu đãi</span></a>
+          <a class="nav-link" href="#loai-phong">▤ <span>Loại phòng</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-shade"></div>
+        <div class="container hero-content">
+          <div class="hero-tag">
+            <span class="tag-dot"></span> Rạp chiếu phim mini
+          </div>
+          <h1>Trải nghiệm điện ảnh<br /><span>đỉnh cao</span></h1>
+          <p>
+            Đặt vé trực tuyến nhanh chóng. Chọn ghế, chọn suất chiếu<br
+              class="desktop-only"
+            />
+            — mọi lúc mọi nơi.
+          </p>
+          <button
+            class="button button-primary hero-button"
+            type="button"
+            data-open-auth="login"
+          >
+            Xem lịch chiếu <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="hero-bottom-fade"></div>
+      </section>
+
+      <section class="movie-list-section container" id="dang-chieu">
+        <div class="movie-section-heading">
+          <div>
+            <p class="eyebrow">LỊCH CHIẾU</p>
+            <h2>Phim đang chiếu</h2>
+          </div>
+        </div>
+        <div class="public-movie-grid" id="nowShowingMovies">
+          <p class="movie-list-message">Đang tải danh sách phim...</p>
+        </div>
+      </section>
+
+      <section class="movie-list-section container" id="sap-chieu">
+        <div class="movie-section-heading">
+          <div>
+            <p class="eyebrow">SẮP RA MẮT</p>
+            <h2>Phim sắp chiếu</h2>
+          </div>
+        </div>
+        <div class="public-movie-grid" id="comingSoonMovies">
+          <p class="movie-list-message">Đang tải danh sách phim...</p>
+        </div>
+      </section>
+
+      <section class="intro-section container" id="the-loai">
+        <p class="eyebrow">CinemaBooking</p>
+        <h2>Mỗi bộ phim là một hành trình</h2>
+        <p class="intro-text">
+          Không gian điện ảnh gần gũi, trải nghiệm đặt vé đơn giản và thuận
+          tiện.
+        </p>
+        <div class="feature-row">
+          <article class="feature-card" id="bang-gia">
+            <span class="feature-icon">▣</span>
+            <h3>Chọn ghế dễ dàng</h3>
+            <p>Chủ động lựa chọn vị trí phù hợp khi đặt vé.</p>
+          </article>
+          <article class="feature-card" id="uu-dai">
+            <span class="feature-icon">✦</span>
+            <h3>Trải nghiệm tiện lợi</h3>
+            <p>Thao tác trực tuyến đơn giản và nhanh chóng.</p>
+          </article>
+          <article class="feature-card" id="loai-phong">
+            <span class="feature-icon">▤</span>
+            <h3>Không gian điện ảnh</h3>
+            <p>Tận hưởng những khoảnh khắc trên màn ảnh lớn.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        © 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.
+      </div>
+    </footer>
+
+    <!-- Hộp thoại đăng nhập / đăng ký -->
+    <div class="modal-backdrop" id="authModal" aria-hidden="true">
+      <section
+        class="auth-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="authTitle"
+      >
+        <div class="modal-heading">
+          <div class="auth-tabs">
+            <button class="auth-tab active" type="button" data-auth-tab="login">
+              Đăng nhập
+            </button>
+            <button class="auth-tab" type="button" data-auth-tab="register">
+              Đăng ký
+            </button>
+          </div>
+          <button
+            class="modal-close"
+            type="button"
+            id="closeAuth"
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div
+            class="form-message"
+            id="authMessage"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <form id="loginForm" class="auth-form">
+            <h2 id="authTitle">Chào mừng trở lại!</h2>
+            <p class="form-subtitle">
+              Đăng nhập để tiếp tục trải nghiệm CinemaBooking.
+            </p>
+            <label
+              >Email
+              <input
+                type="email"
+                name="email"
+                placeholder="email@example.com"
+                autocomplete="email"
+                required
+              />
+            </label>
+            <label
+              >Mật khẩu
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Nhập mật khẩu"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  aria-label="Hiện mật khẩu"
+                >
+                  ◉
+                </button>
+              </div>
+            </label>
+            <button class="button button-primary submit-button" type="submit">
+              Đăng nhập
+            </button>
+            <p class="switch-form">
+              Chưa có tài khoản?
+              <button type="button" data-auth-tab="register">
+                Đăng ký ngay
+              </button>
+            </p>
+          </form>
+
+          <form id="registerForm" class="auth-form" hidden>
+            <h2>Tạo tài khoản</h2>
+            <p class="form-subtitle">
+              Tham gia và bắt đầu hành trình điện ảnh.
+            </p>
+            <label
+              >Họ và tên
+              <input
+                type="text"
+                name="fullname"
+                placeholder="Nguyễn Văn A"
+                autocomplete="name"
+                required
+              />
+            </label>
+            <label
+              >Email
+              <input
+                type="email"
+                name="email"
+                placeholder="email@example.com"
+                autocomplete="email"
+                required
+              />
+            </label>
+            <label
+              >Số điện thoại
+              <input
+                type="tel"
+                name="phone"
+                placeholder="0912345678"
+                autocomplete="tel"
+                required
+              />
+            </label>
+            <label
+              >Mật khẩu
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Tối thiểu 6 ký tự"
+                  autocomplete="new-password"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  aria-label="Hiện mật khẩu"
+                >
+                  ◉
+                </button>
+              </div>
+            </label>
+            <button class="button button-primary submit-button" type="submit">
+              Tạo tài khoản
+            </button>
+            <p class="switch-form">
+              Đã có tài khoản?
+              <button type="button" data-auth-tab="login">Đăng nhập</button>
+            </p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/pages/home.js"></script>
+  </body>
+</html>

@@ -39,7 +39,7 @@ Content-Type: application/json
 {
   "fullname":"admin",
   "email":"admin@gmail.com",
-  "password":"admin123",
+  "password":"admin1234",
   "phone":"0121212121"
 }
 ### Dang nhap cho admin
@@ -48,20 +48,20 @@ Content-Type: application/json
 
 {
   "email":"admin@gmail.com",
-  "password":"admin123"
+  "password":"admin1234"
 }
 
 ###
 GET {{URL}}/api/admin/accounts/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoxLCJpYXQiOjE3OTU3NjU3MzksImV4cCI6MTc5NTg1MjEzOX0.eCU0LiO9aVIRDwoMYH5TPXRDz7p8fAFK6XjPIpDGvmE
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoxLCJpYXQiOjE3OTY4MzM1NDcsImV4cCI6MTc5NjkxOTk0N30.5OrgS1dzLyumXgtT1TviUJulWt_mZo-6fFkhnKHFGLM
 
 ### 1. Lấy danh sách phim
 GET {{URL}}/api/admin/movies
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJ1c2VyQGdtYWlsLmNvbSIsInJvbGUiOjIsImlhdCI6MTc5NTc1OTUyMCwiZXhwIjoxNzk1ODQ1OTIwfQ.9IOK7jBv2E0a0fDSMsnMgZSqj_6x4l9dJF1-JLttcsE
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoxLCJpYXQiOjE3OTY4MzM1NDcsImV4cCI6MTc5NjkxOTk0N30.5OrgS1dzLyumXgtT1TviUJulWt_mZo-6fFkhnKHFGLM
 
 ### 2. Lấy phim có ID = 1
-GET {{URL}}/api/admin/movies/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJ1c2VyQGdtYWlsLmNvbSIsInJvbGUiOjIsImlhdCI6MTc5NTc1OTUyMCwiZXhwIjoxNzk1ODQ1OTIwfQ.9IOK7jBv2E0a0fDSMsnMgZSqj_6x4l9dJF1-JLttcsE
+GET {{URL}}/api/admin/movies/11
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoxLCJpYXQiOjE3OTY4MzM1NDcsImV4cCI6MTc5NjkxOTk0N30.5OrgS1dzLyumXgtT1TviUJulWt_mZo-6fFkhnKHFGLM
 
 ### 3. Tìm phim theo tên
 GET {{URL}}/api/admin/movies/search?title=Avengers
@@ -70,13 +70,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiO
 ### 4. Thêm phim mới
 POST {{URL}}/api/admin/movies
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJ1c2VyQGdtYWlsLmNvbSIsInJvbGUiOjIsImlhdCI6MTc5NTc1OTUyMCwiZXhwIjoxNzk1ODQ1OTIwfQ.9IOK7jBv2E0a0fDSMsnMgZSqj_6x4l9dJF1-JLttcsE
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoxLCJpYXQiOjE3OTY4MzM1NDcsImV4cCI6MTc5NjkxOTk0N30.5OrgS1dzLyumXgtT1TviUJulWt_mZo-6fFkhnKHFGLM
 
 {
   "title": "Phim kiem thu CinemaBooking",
   "description": "Phim dung de kiem tra API",
+  "genre": "hanh dong",
   "duration": 120,
   "release_date": "2026-11-26",
+  "end_date":"2026-12-26",
   "age_rating": "T13",
   "language": "Vietnamese",
   "format": "2D",

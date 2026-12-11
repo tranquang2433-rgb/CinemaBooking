@@ -1,10 +1,8 @@
 import { validationResult } from "./validateResult.js";
 
-// Kiểm tra dữ liệu phòng chiếu
 export const validateRoomData = (roomData) => {
   const result = validationResult();
 
-  // Kiểm tra dữ liệu có phải object không
   if (!roomData || typeof roomData !== "object" || Array.isArray(roomData)) {
     result.valid = false;
     result.errors.push("Du lieu phong chieu khong hop le");
@@ -23,13 +21,21 @@ export const validateRoomData = (roomData) => {
   }
 
   // Kiểm tra mô tả
-  if (description != null && typeof description !== "string") {
+  if (
+    description !== undefined &&
+    description !== null &&
+    typeof description !== "string"
+  ) {
     result.valid = false;
     result.errors.push("Mo ta phong khong hop le");
   }
 
   // Kiểm tra trạng thái
-  if (status != null && !["ACTIVE", "INACTIVE"].includes(status)) {
+  if (
+    status !== undefined &&
+    status !== null &&
+    !["ACTIVE", "INACTIVE"].includes(status)
+  ) {
     result.valid = false;
     result.errors.push("Trang thai phong khong hop le");
   }

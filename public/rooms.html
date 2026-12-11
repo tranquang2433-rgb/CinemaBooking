@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a0e" />
+    <title>Quản lý phòng - CinemaBooking</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/rooms.css" />
+    <link rel="stylesheet" href="assets/css/footer.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main container">
+        <a class="brand" href="index.html"
+          ><img src="assets/images/logo.png" alt="" class="brand-logo" /><span
+            >CinemaBooking</span
+          ></a
+        >
+        <div class="header-actions">
+          <span class="account-label" id="accountLabel"></span
+          ><button
+            class="button button-outline"
+            id="logoutButton"
+            type="button"
+          >
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <div class="container nav-inner">
+          <a class="nav-link" href="index.html">⌂ <span>Trang chủ</span></a
+          ><a class="nav-link" href="movies.html">▣ <span>Quản lý phim</span></a
+          ><a class="nav-link active" href="rooms.html"
+            >▤ <span>Quản lý phòng</span></a
+          ><a class="nav-link" href="accounts.html"
+            >♙ <span>Quản lý tài khoản</span></a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="container room-page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">CinemaBooking · QUẢN TRỊ</p>
+          <h1>Quản lý phòng</h1>
+          <p class="page-description">Thêm, cập nhật hoặc xóa phòng chiếu.</p>
+        </div>
+        <button class="button button-primary" id="addRoomButton" type="button">
+          + Thêm phòng
+        </button>
+      </div>
+      <section class="room-panel" aria-label="Danh sách phòng">
+        <div class="panel-heading">
+          <div>
+            <h2>Danh sách phòng chiếu</h2>
+            <p id="roomCount">Đang tải...</p>
+          </div>
+          <button
+            class="button button-outline"
+            id="refreshButton"
+            type="button"
+          >
+            Làm mới
+          </button>
+        </div>
+        <div
+          class="notice"
+          id="pageMessage"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã phòng</th>
+                <th>Tên phòng</th>
+                <th>Mô tả</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="roomRows">
+              <tr>
+                <td colspan="5" class="empty-state">Đang tải dữ liệu...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div class="edit-backdrop" id="editBackdrop" hidden>
+      <section
+        class="edit-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editTitle"
+      >
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">THÔNG TIN PHÒNG</p>
+            <h2 id="editTitle">Thêm phòng</h2>
+          </div>
+          <button
+            class="close-button"
+            id="closeEdit"
+            type="button"
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+        </div>
+        <form id="roomForm">
+          <label
+            >Tên phòng<input
+              name="room_name"
+              type="text"
+              maxlength="100"
+              required
+          /></label>
+          <label
+            >Mô tả<textarea
+              name="description"
+              rows="3"
+              placeholder="Mô tả ngắn về phòng chiếu"
+            ></textarea>
+          </label>
+          <label
+            >Trạng thái<select name="status">
+              <option value="ACTIVE">Đang hoạt động</option>
+              <option value="INACTIVE">Ngừng hoạt động</option>
+            </select></label
+          >
+          <p
+            class="notice"
+            id="formMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div class="dialog-actions">
+            <button class="button button-outline" id="cancelEdit" type="button">
+              Hủy</button
+            ><button class="button button-primary" type="submit">
+              Lưu phòng
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <footer class="site-footer">
+      <div class="container">
+        © 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.
+      </div>
+    </footer>
+    <script src="assets/js/pages/rooms.js"></script>
+  </body>
+</html>

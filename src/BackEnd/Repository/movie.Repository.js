@@ -33,8 +33,10 @@ export const createMovie = async (movieData) => {
   const {
     title,
     description,
+    genre,
     duration,
     release_date,
+    end_date,
     age_rating,
     language,
     format,
@@ -44,20 +46,24 @@ export const createMovie = async (movieData) => {
   const [result] = await pool.query(
     `INSERT INTO movies (
       title,
-      description,
-      duration,
-      release_date,
-      age_rating,
-      language,
-      format,
-      status
+    description,
+    genre,
+    duration,
+    release_date,
+    end_date,
+    age_rating,
+    language,
+    format,
+    status
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    VALUES (?,?,?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       title,
       description,
+      genre,
       duration,
       release_date,
+      end_date,
       age_rating,
       language,
       format,
@@ -72,8 +78,10 @@ export const updateMovie = async (id, movieData) => {
   const {
     title,
     description,
+    genre,
     duration,
     release_date,
+    end_date,
     age_rating,
     language,
     format,
@@ -85,8 +93,10 @@ export const updateMovie = async (id, movieData) => {
      SET
        title = ?,
        description = ?,
+       genre = ?,
        duration = ?,
        release_date = ?,
+       end_date = ?,
        age_rating = ?,
        language = ?,
        format = ?,
@@ -95,8 +105,10 @@ export const updateMovie = async (id, movieData) => {
     [
       title,
       description,
+      genre,
       duration,
       release_date,
+      end_date,
       age_rating,
       language,
       format,

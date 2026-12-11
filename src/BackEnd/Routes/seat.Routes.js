@@ -5,6 +5,7 @@ import {
   getSeatByIdController,
   getSeatByPositionController,
   addSeatController,
+  addMultiSeatsController,
   editSeatController,
   deleteSeatController,
 } from "../Controller/seat.Controller.js";
@@ -29,7 +30,8 @@ router.get("/search/position", getSeatByPositionController);
 
 // 4. Thêm ghế
 router.post("/", addSeatController);
-
+//
+router.post("/multi", addMultiSeatsController);
 // 5. Cập nhật ghế
 router.put("/:id", editSeatController);
 
