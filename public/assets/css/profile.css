@@ -1,0 +1,19 @@
+.profile-page { min-height: calc(100vh - 180px); max-width: 760px; padding-top: 48px; padding-bottom: 60px; }
+.profile-heading { margin-bottom: 26px; }
+.profile-heading .eyebrow { margin: 0 0 9px; color: #db2449; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.profile-heading h1 { margin: 0; font: 700 clamp(28px, 4vw, 38px) Georgia, serif; }
+.profile-heading > p:last-child, .password-card > p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.profile-card { margin-top: 18px; padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.profile-card h2 { margin: 0 0 20px; font-size: 19px; }
+.profile-card form { display: grid; gap: 16px; }
+.profile-card label { display: grid; gap: 7px; color: #d4ced9; font-size: 13px; }
+.profile-card input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #393540; border-radius: 7px; outline: 0; background: #100f14; color: var(--text); }
+.profile-card input:focus { border-color: #c81036; }
+.profile-card button { justify-self: start; }
+.profile-message { display: none; margin: 0; color: #ff9bac; font-size: 13px; }
+.profile-message.show { display: block; }
+.profile-message.success { color: #8be0ae; }
+.password-card { border-color: #4d3940; }
+.password-card h2 { margin-bottom: 8px; }
+.password-card > p { margin-bottom: 0; }
+@media (max-width: 600px) { .profile-page { padding-top: 30px; } .profile-card { padding: 19px; } }

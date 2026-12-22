@@ -97,7 +97,17 @@ loginForm.addEventListener("submit", async (event) => {
       loginForm.reset();
     }, 700);
   } catch (error) {
-    showAuthMessage(error.message);
+    const invalidCredentials = /email khong dung|password khong dung|email không đúng|mật khẩu không đúng/i.test(error.message || "");
+    openAuth("login");
+    if (invalidCredentials) {
+      loginForm.elements.password.value = "";
+      showAuthMessage("Email hoặc mật khẩu không đúng. Vui lòng kiểm tra và đăng nhập lại.");
+      loginForm.elements.password.focus();
+    } else {
+      showAuthMessage(error.message || "Đăng nhập chưa thành công. Vui lòng thử lại.");
+      loginForm.elements.password.value = "";
+      loginForm.elements.password.focus();
+    }
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Đăng nhập";

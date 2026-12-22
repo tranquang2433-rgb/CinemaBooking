@@ -8,16 +8,131 @@ document.querySelectorAll(".nav-link").forEach((link) => {
 
 const nowShowingContainer = document.getElementById("nowShowingMovies");
 const comingSoonContainer = document.getElementById("comingSoonMovies");
+const movieDetailModal = document.getElementById("movieDetailModal");
+const publicShowtimeList = document.getElementById("publicShowtimeList");
+const publicShowtimeDate = document.getElementById("publicShowtimeDate");
+let activeDetailMovieId = null;
+let showtimeRequestId = 0;
+
+function getLocalPoster(movie) {
+  try {
+    const posters = JSON.parse(localStorage.getItem("cinemabooking.moviePosters") || "{}");
+    return posters[String(movie.movie_id)] || movie.poster_url || "assets/images/banner.jpg";
+  } catch {
+    return movie.poster_url || "assets/images/banner.jpg";
+  }
+}
+
+function displayMovieDate(value) {
+  if (!value) return "Chưa cập nhật";
+  const [year, month, day] = String(value).slice(0, 10).split("-");
+  return year && month && day ? `${day}/${month}/${year}` : String(value);
+}
+
+function displayShowtimeDateTime(value) {
+  const date = new Date(String(value).includes("T") ? value : String(value).replace(" ", "T"));
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short" }).format(date);
+}
+
+async function loadMovieShowtimes(movieId, date) {
+  const requestId = ++showtimeRequestId;
+  publicShowtimeList.replaceChildren();
+  const loading = document.createElement("p");
+  loading.className = "public-showtime-message";
+  loading.textContent = "Đang tải suất chiếu...";
+  publicShowtimeList.append(loading);
+  try {
+    const query = date ? `?date=${encodeURIComponent(date)}` : "";
+    const response = await fetch(`/api/showtimes/movie/${encodeURIComponent(movieId)}${query}`);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Không tải được suất chiếu.");
+    if (requestId !== showtimeRequestId || String(activeDetailMovieId) !== String(movieId)) return;
+    const showtimes = result.data || [];
+    publicShowtimeList.replaceChildren();
+    if (!showtimes.length) {
+      const empty = document.createElement("p");
+      empty.className = "public-showtime-message";
+      empty.textContent = "Ngày này chưa có suất chiếu.";
+      publicShowtimeList.append(empty);
+      return;
+    }
+    showtimes.forEach((showtime) => {
+      const card = document.createElement("article");
+      card.className = "public-showtime-card";
+      const details = document.createElement("div");
+      const time = document.createElement("p");
+      time.className = "public-showtime-time";
+      time.textContent = displayShowtimeDateTime(showtime.start_time);
+      const room = document.createElement("p");
+      room.className = "public-showtime-detail";
+      room.textContent = `${showtime.room_name || `Phòng ${showtime.room_id}`} · Kết thúc ${displayShowtimeDateTime(showtime.end_time)}`;
+      details.append(time, room);
+      const price = document.createElement("span");
+      price.className = "public-showtime-price";
+      price.textContent = `${new Intl.NumberFormat("vi-VN").format(Number(showtime.ticket_price) || 0)} ₫`;
+      card.append(details, price);
+      publicShowtimeList.append(card);
+    });
+  } catch (error) {
+    if (requestId !== showtimeRequestId) return;
+    const message = document.createElement("p");
+    message.className = "public-showtime-message";
+    message.textContent = error.message || "Không tải được suất chiếu.";
+    publicShowtimeList.replaceChildren(message);
+  }
+}
+
+function showMovieDetails(movie, statusText) {
+  activeDetailMovieId = movie.movie_id;
+  const poster = document.getElementById("movieDetailPoster");
+  poster.src = getLocalPoster(movie);
+  poster.alt = `Poster phim ${movie.title || ""}`;
+  poster.onerror = () => { poster.onerror = null; poster.src = "assets/images/banner.jpg"; };
+  document.getElementById("movieDetailTitle").textContent = movie.title || "Chưa có tên phim";
+  document.getElementById("movieDetailMeta").textContent = [statusText, movie.genre, movie.duration ? `${movie.duration} phút` : "", movie.age_rating]
+    .filter(Boolean).join(" · ");
+  document.getElementById("movieDetailDescription").textContent = movie.description || "Thông tin phim sẽ được cập nhật.";
+  const facts = [
+    ["Thể loại", movie.genre], ["Thời lượng", movie.duration ? `${movie.duration} phút` : ""],
+    ["Độ tuổi", movie.age_rating], ["Ngôn ngữ", movie.language], ["Định dạng", movie.format],
+    ["Ngày khởi chiếu", displayMovieDate(movie.release_date)]
+  ];
+  document.getElementById("movieDetailFacts").replaceChildren(...facts.map(([label, value]) => {
+    const item = document.createElement("div");
+    const term = document.createElement("dt"); term.textContent = label;
+    const description = document.createElement("dd"); description.textContent = value || "Chưa cập nhật";
+    item.append(term, description);
+    return item;
+  }));
+  const today = new Date();
+  publicShowtimeDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  loadMovieShowtimes(movie.movie_id, publicShowtimeDate.value);
+  movieDetailModal.hidden = false;
+  document.getElementById("closeMovieDetail").focus();
+}
+
+function closeMovieDetails() { movieDetailModal.hidden = true; activeDetailMovieId = null; showtimeRequestId += 1; }
 
 function addMovieCard(container, movie, statusText) {
   const card = document.createElement("article");
   card.className = "public-movie-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Xem thông tin phim ${movie.title || ""}`);
+  card.addEventListener("click", () => showMovieDetails(movie, statusText));
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      showMovieDetails(movie, statusText);
+    }
+  });
 
   const poster = document.createElement("img");
   poster.className = "public-movie-poster";
   poster.alt = `Poster phim ${movie.title || ""}`;
   poster.loading = "lazy";
-  poster.src = movie.poster_url || "assets/images/banner.jpg";
+  poster.src = getLocalPoster(movie);
   poster.addEventListener("error", () => { poster.src = "assets/images/banner.jpg"; }, { once: true });
 
   const info = document.createElement("div");
@@ -71,3 +186,14 @@ async function loadPublicMovies() {
 }
 
 loadPublicMovies();
+
+document.getElementById("closeMovieDetail").addEventListener("click", closeMovieDetails);
+publicShowtimeDate.addEventListener("change", () => {
+  if (activeDetailMovieId) loadMovieShowtimes(activeDetailMovieId, publicShowtimeDate.value);
+});
+movieDetailModal.addEventListener("click", (event) => {
+  if (event.target === movieDetailModal) closeMovieDetails();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !movieDetailModal.hidden) closeMovieDetails();
+});
