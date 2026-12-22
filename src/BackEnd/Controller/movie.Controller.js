@@ -5,6 +5,7 @@ import {
   addMovie,
   editMovie,
   removeMovie,
+  findMoviesDuration,
 } from "../Service/movie.Service.js";
 
 // 1. Lấy danh sách tất cả phim
@@ -31,6 +32,12 @@ export const searchMoviesController = async (req, res) => {
   const title = req.query.title;
   const movies = await searchMovies(title);
 
+  return res.status(200).json({
+    data: movies,
+  });
+};
+export const searchMoviesDuration = async (req, res) => {
+  const movies = await findMoviesDuration();
   return res.status(200).json({
     data: movies,
   });

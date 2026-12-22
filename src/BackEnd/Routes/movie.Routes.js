@@ -7,6 +7,7 @@ import {
   addMovieController,
   editMovieController,
   removeMovieController,
+  searchMoviesDuration,
 } from "../Controller/movie.Controller.js";
 import { authenticate } from "../Middleware/authenticate.middleware.js";
 import { authorization } from "../Middleware/authorize.middleware.js";
@@ -21,7 +22,9 @@ router.get("/search", authenticate, authorization(1), searchMoviesController);
 
 // Lấy thông tin phim theo ID
 router.get("/:id", authenticate, authorization(1), getMovieByIdController);
-
+///
+router.get("/duration/", authenticate, authorization(1), searchMoviesDuration);
+//localhost://3000/api/admin/movies/
 // Thêm phim mới
 router.post("/", authenticate, authorization(1), addMovieController);
 

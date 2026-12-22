@@ -5,6 +5,7 @@ import {
   createMovie,
   updateMovie,
   deleteMovie,
+  getMovieDuration,
 } from "../Repository/movie.Repository.js";
 
 import { validateId } from "../validator/account.Validate.js";
@@ -32,6 +33,14 @@ export const getMovieById = async (id) => {
   }
 
   return movie;
+};
+
+export const findMoviesDuration = async () => {
+  const movies = await getMovieDuration();
+  if (!movies) {
+    throw new AppErrors("KHong timthay phim", 404);
+  }
+  return movies;
 };
 
 // 3. Tìm phim theo tên

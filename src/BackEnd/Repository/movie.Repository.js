@@ -141,3 +141,12 @@ export const findAllMovies = async () => {
 
   return rows;
 };
+
+export const getMovieDuration = async () => {
+  const [result] = await pool.query(
+    `
+    SELECT * FROM movies WHERE duration > 150
+    `,
+  );
+  return result;
+};
