@@ -9,8 +9,10 @@ import movieRoutes from "./BackEnd/Routes/movie.Routes.js";
 import roomRoutes from "./BackEnd/Routes/room.Routes.js";
 import seatRoutes from "./BackEnd/Routes/seat.Routes.js";
 import publicMovieRoutes from "./BackEnd/Routes/movie.Public.Routes.js";
-import showtimeRoutes from "./BackEnd/Routes/showtimes.Routes.js";
-import showtimePublicRoutes from "./BackEnd/Routes/showtimes.Public.Routes.js";
+import showtimesRoutes from "./BackEnd/Routes/showtimes.Routes.js";
+import showtimesPublicRoutes from "./BackEnd/Routes/showtimes.Public.Routes.js";
+import bookingsPublicRoutes from "./BackEnd/Routes/bookings.Public.Routes.js";
+import bookingsRoutes from "./BackEnd/Routes/bookings.Routes.js";
 import { errorMiddleware } from "./BackEnd/Middleware/error.middleware.js";
 
 const app = express();
@@ -31,20 +33,18 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// API Routes
-app.use("/api/admin/accounts", accountRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/admin/movies", movieRoutes);
-app.use("/api/admin/rooms", roomRoutes);
-app.use("/api/admin/seats", seatRoutes);
-app.use("/api/admin/showtimes", showtimeRoutes);
-
 // API dành cho khách hàng
 app.use("/api/movies", publicMovieRoutes);
-app.use("/api/showtimes", showtimePublicRoutes);
+app.use("/api/showtimes", showtimesPublicRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/bookings", bookingsPublicRoutes);
 // API dành cho Admin
 app.use("/api/admin/movies", movieRoutes);
-
+app.use("/api/admin/showtimes", showtimesRoutes);
+app.use("/api/admin/accounts", accountRoutes);
+app.use("/api/admin/rooms", roomRoutes);
+app.use("/api/admin/seats", seatRoutes);
+app.use("/api/admin/bookings", bookingsRoutes);
 // Phục vụ giao diện Frontend
 app.use(express.static(path.resolve(dirname, "../public")));
 
