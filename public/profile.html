@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a0e" />
+    <title>Tài khoản - CinemaBooking</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/profile.css" />
+    <link rel="stylesheet" href="assets/css/footer.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main container">
+        <a class="brand" href="index.html">
+          <img src="assets/images/logo.png" alt="" class="brand-logo" />
+          <span>CinemaBooking</span>
+        </a>
+        <div class="header-actions">
+          <span class="account-label" id="accountLabel"></span>
+          <button class="button button-outline" id="logoutButton" type="button">Đăng xuất</button>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <div class="container nav-inner">
+          <a class="nav-link" href="index.html">⌂ <span>Trang chủ</span></a>
+          <a class="nav-link active" href="profile.html">♙ <span>Tài khoản</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container profile-page">
+      <div class="profile-heading">
+        <p class="eyebrow">CINEMABOOKING · TÀI KHOẢN</p>
+        <h1>Thông tin cá nhân</h1>
+        <p>Chỉnh sửa tên, email và số điện thoại gắn với tài khoản của bạn.</p>
+      </div>
+
+      <section class="profile-card">
+        <h2>Thông tin cơ bản</h2>
+        <form id="profileForm">
+          <label>Họ và tên
+            <input name="fullname" type="text" minlength="2" maxlength="100" autocomplete="name" required />
+          </label>
+          <label>Email
+            <input name="email" type="email" maxlength="254" autocomplete="email" required />
+          </label>
+          <label>Số điện thoại
+            <input name="phone" type="tel" inputmode="numeric" pattern="0[0-9]{9}" maxlength="10" autocomplete="tel" required />
+          </label>
+          <p class="profile-message" id="profileMessage" role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Lưu thay đổi</button>
+        </form>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.</div>
+    </footer>
+    <script src="assets/js/pages/profile.js"></script>
+  </body>
+</html>

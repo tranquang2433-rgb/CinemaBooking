@@ -9,7 +9,8 @@ import movieRoutes from "./BackEnd/Routes/movie.Routes.js";
 import roomRoutes from "./BackEnd/Routes/room.Routes.js";
 import seatRoutes from "./BackEnd/Routes/seat.Routes.js";
 import publicMovieRoutes from "./BackEnd/Routes/movie.Public.Routes.js";
-
+import showtimeRoutes from "./BackEnd/Routes/showtimes.Routes.js";
+import showtimePublicRoutes from "./BackEnd/Routes/showtimes.Public.Routes.js";
 import { errorMiddleware } from "./BackEnd/Middleware/error.middleware.js";
 
 const app = express();
@@ -36,10 +37,11 @@ app.use("/api/users", userRoutes);
 app.use("/api/admin/movies", movieRoutes);
 app.use("/api/admin/rooms", roomRoutes);
 app.use("/api/admin/seats", seatRoutes);
+app.use("/api/admin/showtimes", showtimeRoutes);
 
 // API dành cho khách hàng
 app.use("/api/movies", publicMovieRoutes);
-
+app.use("/api/showtimes", showtimePublicRoutes);
 // API dành cho Admin
 app.use("/api/admin/movies", movieRoutes);
 

@@ -35,6 +35,8 @@
           ><a class="nav-link" href="movies.html">▣ <span>Quản lý phim</span></a
           ><a class="nav-link active" href="rooms.html"
             >▤ <span>Quản lý phòng</span></a
+          ><a class="nav-link" href="showtimes.html"
+            >◷ <span>Suất chiếu</span></a
           ><a class="nav-link" href="accounts.html"
             >♙ <span>Quản lý tài khoản</span></a
           >
@@ -147,6 +149,200 @@
               Hủy</button
             ><button class="button button-primary" type="submit">
               Lưu phòng
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="seat-backdrop" id="seatBackdrop" hidden>
+      <section
+        class="seat-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="seatDialogTitle"
+      >
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">SƠ ĐỒ CHỖ NGỒI</p>
+            <h2 id="seatDialogTitle">Quản lý ghế</h2>
+          </div>
+          <button
+            class="close-button"
+            id="closeSeats"
+            type="button"
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+        </div>
+        <div class="seat-toolbar">
+          <div>
+            <strong id="seatSummary">Đang tải...</strong>
+            <p>Chọn một ghế để chỉnh sửa hoặc xóa.</p>
+          </div>
+          <div class="seat-actions">
+            <button
+              class="button button-outline"
+              id="addSingleSeat"
+              type="button"
+            >
+              + Thêm ghế
+            </button>
+            <button
+              class="button button-primary"
+              id="openBulkSeats"
+              type="button"
+            >
+              Tạo nhiều ghế
+            </button>
+          </div>
+        </div>
+        <div class="seat-legend">
+          <span><i class="legend-standard"></i>Thường</span
+          ><span><i class="legend-vip"></i>VIP</span
+          ><span><i class="legend-couple"></i>Đôi</span>
+        </div>
+        <div class="screen-label">MÀN HÌNH</div>
+        <div class="seat-map-wrap">
+          <div class="seat-map" id="seatMap"></div>
+        </div>
+        <p class="notice" id="seatMessage" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="seat-edit-backdrop" id="seatEditBackdrop" hidden>
+      <section
+        class="seat-edit-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="seatEditTitle"
+      >
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">CẤU HÌNH GHẾ</p>
+            <h2 id="seatEditTitle">Thêm ghế</h2>
+          </div>
+          <button
+            class="close-button"
+            id="closeSeatEdit"
+            type="button"
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+        </div>
+        <form id="seatForm">
+          <div class="form-grid">
+            <label
+              >Hàng<input
+                name="seat_row"
+                type="text"
+                maxlength="5"
+                placeholder="A"
+                required
+            /></label>
+            <label
+              >Số ghế<input
+                name="seat_number"
+                type="number"
+                min="1"
+                step="1"
+                required
+            /></label>
+          </div>
+          <label
+            >Loại ghế<select name="seat_type">
+              <option value="STANDARD">Thường</option>
+              <option value="VIP">VIP</option>
+              <option value="COUPLE">Ghế đôi</option>
+            </select></label
+          >
+          <p
+            class="notice"
+            id="seatFormMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div class="dialog-actions">
+            <button
+              class="button button-outline seat-delete-button"
+              id="deleteCurrentSeat"
+              type="button"
+              hidden
+            >
+              Xóa ghế</button
+            ><span class="dialog-actions-spacer"></span
+            ><button
+              class="button button-outline"
+              id="cancelSeatEdit"
+              type="button"
+            >
+              Hủy</button
+            ><button class="button button-primary" type="submit">
+              Lưu ghế
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="bulk-seat-backdrop" id="bulkSeatBackdrop" hidden>
+      <section
+        class="seat-edit-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bulkSeatTitle"
+      >
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">TẠO SƠ ĐỒ NHANH</p>
+            <h2 id="bulkSeatTitle">Tạo nhiều ghế</h2>
+          </div>
+          <button
+            class="close-button"
+            id="closeBulkSeats"
+            type="button"
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+        </div>
+        <form id="bulkSeatForm">
+          <label
+            >Các hàng ghế<input
+              name="rows"
+              type="text"
+              value="A,B,C,D,E,F,G,H,I,J"
+              required
+            /><small
+              >Nhập chữ cái ngăn cách bằng dấu phẩy, từ A đến J.</small
+            ></label
+          >
+          <label
+            >Số ghế mỗi hàng<input
+              name="seats_per_row"
+              type="number"
+              min="1"
+              max="10"
+              value="10"
+              required
+            /><small>Tối đa 10 ghế mỗi hàng và 100 ghế mỗi phòng.</small></label
+          >
+          <p
+            class="notice"
+            id="bulkSeatMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div class="dialog-actions">
+            <button
+              class="button button-outline"
+              id="cancelBulkSeats"
+              type="button"
+            >
+              Hủy</button
+            ><button class="button button-primary" type="submit">
+              Tạo ghế
             </button>
           </div>
         </form>

@@ -7,6 +7,8 @@ function updateHeaderAccount() {
   const manageAccountsLink = document.getElementById("manageAccountsLink");
   const manageMoviesLink = document.getElementById("manageMoviesLink");
   const manageRoomsLink = document.getElementById("manageRoomsLink");
+  const manageShowtimesLink = document.getElementById("manageShowtimesLink");
+  const profileLink = document.getElementById("profileLink");
 
   if (token) {
     let account = {};
@@ -20,6 +22,8 @@ function updateHeaderAccount() {
     if (manageAccountsLink) manageAccountsLink.hidden = Number(account.role) !== 1;
     if (manageMoviesLink) manageMoviesLink.hidden = Number(account.role) !== 1;
     if (manageRoomsLink) manageRoomsLink.hidden = Number(account.role) !== 1;
+    if (manageShowtimesLink) manageShowtimesLink.hidden = Number(account.role) !== 1;
+    if (profileLink) profileLink.hidden = false;
     accountLabel.hidden = false;
     logoutButton.hidden = false;
     loginButton.hidden = true;
@@ -28,6 +32,8 @@ function updateHeaderAccount() {
     if (manageAccountsLink) manageAccountsLink.hidden = true;
     if (manageMoviesLink) manageMoviesLink.hidden = true;
     if (manageRoomsLink) manageRoomsLink.hidden = true;
+    if (manageShowtimesLink) manageShowtimesLink.hidden = true;
+    if (profileLink) profileLink.hidden = true;
     accountLabel.hidden = true;
     logoutButton.hidden = true;
     loginButton.hidden = false;

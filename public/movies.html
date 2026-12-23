@@ -35,6 +35,7 @@
           ><a class="nav-link active" href="movies.html"
             >▣ <span>Quản lý phim</span></a
           ><a class="nav-link" href="rooms.html">▤ <span>Quản lý phòng</span></a
+          ><a class="nav-link" href="showtimes.html">◷ <span>Suất chiếu</span></a
           ><a class="nav-link" href="accounts.html"
             >♙ <span>Quản lý tài khoản</span></a
           >
@@ -87,6 +88,7 @@
             <thead>
               <tr>
                 <th>Mã</th>
+                <th>Poster</th>
                 <th>Tên phim</th>
                 <th>Thể loại</th>
                 <th>Thời lượng</th>
@@ -98,7 +100,7 @@
             </thead>
             <tbody id="movieRows">
               <tr>
-                <td colspan="8" class="empty-state">Đang tải dữ liệu...</td>
+                <td colspan="9" class="empty-state">Đang tải dữ liệu...</td>
               </tr>
             </tbody>
           </table>
@@ -128,6 +130,16 @@
           </button>
         </div>
         <form id="movieForm">
+          <div class="poster-editor">
+            <img id="posterPreview" class="poster-preview" src="assets/images/banner.jpg" alt="Poster preview" />
+            <div class="poster-picker">
+              <label for="posterFile">Movie poster</label>
+              <input id="posterFile" name="poster" type="file" accept="image/*" />
+              <small id="posterFolderStatus">Chọn thư mục public/assets/images để lưu poster.</small>
+              <button class="small-button" id="choosePosterFolder" type="button">Chọn thư mục images</button>
+              <button class="small-button" id="clearPoster" type="button">Dùng ảnh mặc định</button>
+            </div>
+          </div>
           <label
             >Tên phim<input name="title" type="text" maxlength="255" required
           /></label>

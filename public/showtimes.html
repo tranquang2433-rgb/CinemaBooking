@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a0e" />
+    <title>Quản lý suất chiếu - CinemaBooking</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/showtimes.css" />
+    <link rel="stylesheet" href="assets/css/footer.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main container">
+        <a class="brand" href="index.html"><img src="assets/images/logo.png" alt="" class="brand-logo" /><span>CinemaBooking</span></a>
+        <div class="header-actions"><span class="account-label" id="accountLabel"></span><button class="button button-outline" id="logoutButton" type="button">Đăng xuất</button></div>
+      </div>
+      <nav class="main-nav"><div class="container nav-inner">
+        <a class="nav-link" href="index.html">⌂ <span>Trang chủ</span></a>
+        <a class="nav-link" href="movies.html">▣ <span>Quản lý phim</span></a>
+        <a class="nav-link" href="rooms.html">▤ <span>Quản lý phòng</span></a>
+        <a class="nav-link active" href="showtimes.html">◷ <span>Suất chiếu</span></a>
+        <a class="nav-link" href="accounts.html">♙ <span>Tài khoản</span></a>
+      </div></nav>
+    </header>
+
+    <main class="container showtime-page">
+      <div class="page-heading">
+        <div><p class="eyebrow">CINEMABOOKING · QUẢN TRỊ</p><h1>Quản lý suất chiếu</h1><p class="page-description">Tạo lịch chiếu, cập nhật giá vé và theo dõi trạng thái từng suất.</p></div>
+        <button class="button button-primary" id="addShowtimeButton" type="button">+ Thêm suất chiếu</button>
+      </div>
+
+      <section class="showtime-panel" aria-label="Danh sách suất chiếu">
+        <div class="showtime-toolbar">
+          <div><h2>Lịch chiếu</h2><p id="showtimeCount">Đang tải...</p></div>
+          <div class="showtime-filters">
+            <label>Ngày<input type="date" id="filterDate" /></label>
+            <label>Trạng thái<select id="filterStatus"><option value="">Tất cả</option><option value="SCHEDULED">SCHEDULED</option><option value="COMPLETED">COMPLETED</option><option value="CANCELLED">CANCELLED</option></select></label>
+          </div>
+        </div>
+        <p class="notice" id="pageMessage" role="status" aria-live="polite"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Mã</th><th>Phim</th><th>Phòng</th><th>Bắt đầu</th><th>Kết thúc</th><th>Giá vé</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody id="showtimeRows"><tr><td colspan="8" class="empty-state">Đang tải dữ liệu...</td></tr></tbody>
+        </table></div>
+      </section>
+    </main>
+
+    <div class="showtime-backdrop" id="showtimeBackdrop" hidden>
+      <section class="showtime-dialog" role="dialog" aria-modal="true" aria-labelledby="showtimeDialogTitle">
+        <div class="dialog-heading"><div><p class="eyebrow">LỊCH CHIẾU</p><h2 id="showtimeDialogTitle">Thêm suất chiếu</h2></div><button class="close-button" id="closeShowtimeDialog" type="button" aria-label="Đóng">×</button></div>
+        <form id="showtimeForm">
+          <label>Phim<select name="movie_id" required></select></label>
+          <label>Phòng chiếu<select name="room_id" required></select></label>
+          <div class="form-grid">
+            <label>Bắt đầu<input name="start_time" type="datetime-local" required /></label>
+            <label>Kết thúc<input name="end_time" type="datetime-local" required /></label>
+            <label>Giá vé (VNĐ)<input name="ticket_price" type="number" min="1" step="1000" required /></label>
+            <label>Trạng thái<select name="status"><option value="SCHEDULED">SCHEDULED</option><option value="COMPLETED">COMPLETED</option><option value="CANCELLED">CANCELLED</option></select></label>
+          </div>
+          <p class="form-hint" id="editHint">Thời gian bắt đầu phải ở tương lai. Phòng cần có ghế trước khi tạo suất.</p>
+          <p class="notice" id="formMessage" role="status" aria-live="polite"></p>
+          <div class="dialog-actions"><button class="button button-outline" id="cancelShowtimeEdit" type="button">Hủy</button><button class="button button-primary" type="submit">Lưu suất chiếu</button></div>
+        </form>
+      </section>
+    </div>
+
+    <footer class="site-footer"><div class="container">© 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.</div></footer>
+    <script src="assets/js/pages/showtimes.js"></script>
+  </body>
+</html>
