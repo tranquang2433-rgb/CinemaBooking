@@ -11,8 +11,10 @@ const comingSoonContainer = document.getElementById("comingSoonMovies");
 const movieDetailModal = document.getElementById("movieDetailModal");
 const publicShowtimeList = document.getElementById("publicShowtimeList");
 const publicShowtimeDate = document.getElementById("publicShowtimeDate");
+const homeMovieSearch = document.getElementById("homeMovieSearch");
 let activeDetailMovieId = null;
 let showtimeRequestId = 0;
+let allPublicMovies = [];
 
 function getLocalPoster(movie) {
   try {
@@ -71,7 +73,11 @@ async function loadMovieShowtimes(movieId, date) {
       const price = document.createElement("span");
       price.className = "public-showtime-price";
       price.textContent = `${new Intl.NumberFormat("vi-VN").format(Number(showtime.ticket_price) || 0)} ₫`;
-      card.append(details, price);
+      const bookLink = document.createElement("a");
+      bookLink.className = "button button-primary public-book-button";
+      bookLink.href = `booking.html?showtime=${encodeURIComponent(showtime.showtime_id)}`;
+      bookLink.textContent = "Chọn ghế";
+      card.append(details, price, bookLink);
       publicShowtimeList.append(card);
     });
   } catch (error) {
@@ -152,16 +158,44 @@ function addMovieCard(container, movie, statusText) {
   container.append(card);
 }
 
-function renderMovieGroup(container, movies, statusText) {
+function renderMovieGroup(container, movies, statusText, emptyText = "Chưa có phim trong mục này.") {
   container.replaceChildren();
   if (!movies.length) {
     const message = document.createElement("p");
     message.className = "movie-list-message";
-    message.textContent = "Chưa có phim trong mục này.";
+    message.textContent = emptyText;
     container.append(message);
     return;
   }
   movies.forEach((movie) => addMovieCard(container, movie, statusText));
+}
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLocaleLowerCase("vi-VN")
+    .trim();
+}
+
+function filterPublicMovies() {
+  const query = normalizeSearchText(homeMovieSearch.value);
+  const matches = allPublicMovies.filter((movie) => {
+    const searchableText = normalizeSearchText([
+      movie.title,
+      movie.genre,
+      movie.description,
+      movie.language,
+      movie.format,
+      movie.age_rating,
+    ].join(" "));
+    return !query || searchableText.includes(query);
+  });
+  const emptyText = query ? "Không tìm thấy phim phù hợp." : "Chưa có phim trong mục này.";
+  renderMovieGroup(nowShowingContainer, matches.filter((movie) => ["SHOWING", "NOW_SHOWING"].includes(movie.status)), "Đang chiếu", emptyText);
+  renderMovieGroup(comingSoonContainer, matches.filter((movie) => movie.status === "COMING_SOON"), "Sắp chiếu", emptyText);
 }
 
 async function loadPublicMovies() {
@@ -171,9 +205,8 @@ async function loadPublicMovies() {
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || "Không tải được danh sách phim.");
 
-    const movies = result.data || [];
-    renderMovieGroup(nowShowingContainer, movies.filter((movie) => ["SHOWING", "NOW_SHOWING"].includes(movie.status)), "Đang chiếu");
-    renderMovieGroup(comingSoonContainer, movies.filter((movie) => movie.status === "COMING_SOON"), "Sắp chiếu");
+    allPublicMovies = result.data || [];
+    filterPublicMovies();
   } catch {
     [nowShowingContainer, comingSoonContainer].forEach((container) => {
       container.replaceChildren();
@@ -186,6 +219,7 @@ async function loadPublicMovies() {
 }
 
 loadPublicMovies();
+homeMovieSearch.addEventListener("input", filterPublicMovies);
 
 document.getElementById("closeMovieDetail").addEventListener("click", closeMovieDetails);
 publicShowtimeDate.addEventListener("change", () => {

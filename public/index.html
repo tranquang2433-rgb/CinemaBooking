@@ -22,6 +22,7 @@
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
           <input
+            id="homeMovieSearch"
             type="search"
             placeholder="Tìm kiếm thể loại / tên phim..."
             aria-label="Tìm kiếm phim"
@@ -50,8 +51,20 @@
             hidden
             >Quản lý phòng</a
           >
-          <a class="button button-outline" id="manageShowtimesLink" href="showtimes.html" hidden>Quản lý suất chiếu</a>
-          <a class="button button-outline" id="profileLink" href="profile.html" hidden>Tài khoản</a>
+          <a
+            class="button button-outline"
+            id="manageShowtimesLink"
+            href="showtimes.html"
+            hidden
+            >Quản lý suất chiếu</a
+          >
+          <a
+            class="button button-outline"
+            id="profileLink"
+            href="profile.html"
+            hidden
+            >Tài khoản</a
+          >
           <button
             class="button button-outline"
             type="button"
@@ -83,6 +96,7 @@
           <a class="nav-link active" href="index.html"
             >⌂ <span>Trang chủ</span></a
           >
+          <a class="nav-link" href="booking.html">▣ <span>Đặt vé</span></a>
           <a class="nav-link" href="#dang-chieu"
             >▶ <span>Phim đang chiếu</span></a
           >
@@ -107,13 +121,6 @@
             />
             — mọi lúc mọi nơi.
           </p>
-          <button
-            class="button button-primary hero-button"
-            type="button"
-            data-open-auth="login"
-          >
-            Xem lịch chiếu <span aria-hidden="true">›</span>
-          </button>
         </div>
         <div class="hero-bottom-fade"></div>
       </section>
@@ -141,19 +148,32 @@
           <p class="movie-list-message">Đang tải danh sách phim...</p>
         </div>
       </section>
-
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        © 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.
+        <strong>© 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.</strong>
+        <p>Đặt vé xem phim nhanh, chọn suất chiếu và ghế ngồi trực tuyến.</p>
+        <p>Hotline: 1234 56789 · tranquang2433@gmail.com</p>
       </div>
     </footer>
 
     <!-- Hộp thoại đăng nhập / đăng ký -->
     <div class="movie-detail-backdrop" id="movieDetailModal" hidden>
-      <section class="movie-detail-modal" role="dialog" aria-modal="true" aria-labelledby="movieDetailTitle">
-        <button class="movie-detail-close" id="closeMovieDetail" type="button" aria-label="Đóng">×</button>
+      <section
+        class="movie-detail-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="movieDetailTitle"
+      >
+        <button
+          class="movie-detail-close"
+          id="closeMovieDetail"
+          type="button"
+          aria-label="Đóng"
+        >
+          ×
+        </button>
         <img class="movie-detail-poster" id="movieDetailPoster" alt="" />
         <div class="movie-detail-content">
           <p class="eyebrow">THÔNG TIN PHIM</p>
@@ -162,8 +182,20 @@
           <p class="movie-detail-description" id="movieDetailDescription"></p>
           <dl class="movie-detail-facts" id="movieDetailFacts"></dl>
           <section class="movie-detail-showtimes" aria-label="Suất chiếu phim">
-            <div class="showtime-list-heading"><div><p class="eyebrow">LỊCH CHIẾU</p><h3>Suất chiếu</h3></div><label>Chọn ngày<input type="date" id="publicShowtimeDate" /></label></div>
-            <div class="public-showtime-list" id="publicShowtimeList"><p class="public-showtime-message">Chọn phim để xem suất chiếu.</p></div>
+            <div class="showtime-list-heading">
+              <div>
+                <p class="eyebrow">LỊCH CHIẾU</p>
+                <h3>Suất chiếu</h3>
+              </div>
+              <label
+                >Chọn ngày<input type="date" id="publicShowtimeDate"
+              /></label>
+            </div>
+            <div class="public-showtime-list" id="publicShowtimeList">
+              <p class="public-showtime-message">
+                Chọn phim để xem suất chiếu.
+              </p>
+            </div>
           </section>
         </div>
       </section>

@@ -14,6 +14,7 @@ import showtimesPublicRoutes from "./BackEnd/Routes/showtimes.Public.Routes.js";
 import bookingsPublicRoutes from "./BackEnd/Routes/bookings.Public.Routes.js";
 import bookingsRoutes from "./BackEnd/Routes/bookings.Routes.js";
 import { errorMiddleware } from "./BackEnd/Middleware/error.middleware.js";
+import { pool } from "./BackEnd/config/database.js";
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use("/api/admin/accounts", accountRoutes);
 app.use("/api/admin/rooms", roomRoutes);
 app.use("/api/admin/seats", seatRoutes);
 app.use("/api/admin/bookings", bookingsRoutes);
+
 // Phục vụ giao diện Frontend
 app.use(express.static(path.resolve(dirname, "../public")));
 

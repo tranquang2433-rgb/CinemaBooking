@@ -56,7 +56,7 @@
           <div class="form-grid">
             <label>Bắt đầu<input name="start_time" type="datetime-local" required /></label>
             <label>Kết thúc<input name="end_time" type="datetime-local" required /></label>
-            <label>Giá vé (VNĐ)<input name="ticket_price" type="number" min="1" step="1000" required /></label>
+            <label>Giá vé (VNĐ)<input name="ticket_price" type="number" min="10000" step="any" required /></label>
             <label>Trạng thái<select name="status"><option value="SCHEDULED">SCHEDULED</option><option value="COMPLETED">COMPLETED</option><option value="CANCELLED">CANCELLED</option></select></label>
           </div>
           <p class="form-hint" id="editHint">Thời gian bắt đầu phải ở tương lai. Phòng cần có ghế trước khi tạo suất.</p>

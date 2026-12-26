@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a0e" />
+    <title>Đặt vé - CinemaBooking</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/booking.css" />
+    <link rel="stylesheet" href="assets/css/footer.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main container">
+        <a class="brand" href="index.html"
+          ><img src="assets/images/logo.png" alt="" class="brand-logo" /><span
+            >CinemaBooking</span
+          ></a
+        >
+        <div class="header-actions">
+          <span class="account-label" id="accountLabel"></span>
+          <a class="button button-outline" href="profile.html">Tài khoản</a>
+          <button class="button button-outline" id="logoutButton" type="button">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <div class="container nav-inner">
+          <a class="nav-link" href="index.html">⌂ <span>Trang chủ</span></a>
+          <a class="nav-link active" href="booking.html"
+            >▣ <span>Đặt vé</span></a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="container booking-page">
+      <section class="booking-intro">
+        <p class="eyebrow">CINEMABOOKING · RẠP CHIẾU PHIM</p>
+        <h1>Vé xem phim của bạn</h1>
+        <p>Chọn suất chiếu và ghế yêu thích, hoặc xem lại các vé đã đặt.</p>
+      </section>
+
+      <div class="booking-tabs" role="tablist" aria-label="Quản lý vé">
+        <button
+          class="booking-tab active"
+          id="chooseTab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+        >
+          Đặt vé
+        </button>
+        <button
+          class="booking-tab"
+          id="ticketsTab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+        >
+          Vé của tôi
+        </button>
+      </div>
+
+      <section id="choosePanel" class="booking-panel" role="tabpanel">
+        <div class="booking-panel-heading">
+          <div>
+            <p class="eyebrow">CHỌN LỊCH CHIẾU</p>
+            <h2>Chọn suất chiếu</h2>
+          </div>
+          <label class="booking-select-label"
+            >Suất chiếu<select id="showtimeSelect">
+              <option value="">Đang tải suất chiếu...</option>
+            </select></label
+          >
+        </div>
+        <p
+          class="booking-message"
+          id="bookingMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="seat-layout" id="seatLayout" hidden>
+          <div class="screen"><span>MÀN HÌNH</span></div>
+          <div class="seat-legend">
+            <span><i class="legend-seat available"></i>Còn trống</span
+            ><span><i class="legend-seat selected"></i>Đang chọn</span
+            ><span><i class="legend-seat booked"></i>Đã đặt</span>
+          </div>
+          <div class="seat-grid" id="seatGrid" aria-label="Sơ đồ ghế"></div>
+        </div>
+        <div class="booking-summary" id="bookingSummary" hidden>
+          <div>
+            <span>Ghế đã chọn</span
+            ><strong id="selectedSeatsText">Chưa chọn ghế</strong>
+          </div>
+          <div><span>Tổng tiền</span><strong id="totalPrice">0 ₫</strong></div>
+          <button
+            class="button button-primary"
+            id="bookButton"
+            type="button"
+            disabled
+          >
+            Đặt vé
+          </button>
+        </div>
+      </section>
+
+      <section id="ticketsPanel" class="booking-panel" role="tabpanel" hidden>
+        <div class="booking-panel-heading">
+          <div>
+            <p class="eyebrow">LỊCH SỬ ĐẶT VÉ</p>
+            <h2>Vé của tôi</h2>
+          </div>
+          <button
+            class="button button-outline"
+            id="refreshTickets"
+            type="button"
+          >
+            Làm mới
+          </button>
+        </div>
+        <p
+          class="booking-message"
+          id="ticketsMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="ticket-list" id="ticketList"></div>
+      </section>
+    </main>
+    <h3>Danh sach khach hang</h3>
+    <table border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <td>Id</td>
+          <td>HO va ten</td>
+          <td>Email</td>
+          <td>So ve da mua</td>
+          <td>Tong tien</td>
+        </tr>
+      </thead>
+    </table>
+
+    <footer class="site-footer">
+      <div class="container">
+        © 2026 CinemaBooking. Trải nghiệm điện ảnh của bạn.
+      </div>
+    </footer>
+    <script src="assets/js/pages/booking.js"></script>
+  </body>
+</html>
